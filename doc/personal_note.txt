@@ -1,0 +1,49 @@
+-- ================================================================================================
+-- THIS WILL CONTAIN A DETAILED STEP-BY-STEP DESCRIPTION OF WHAT I DID IN THIS PROJECT
+-- 1. Setup the Git Repo
+-- 2. Generate readme for this file, using AI-assisant, to make the work easier, based off detailed
+--    explanation of the task
+-- 3. Define and create file structure for project (subject to changes as development progresses)
+-- 4. Create a description of intended workflow with graphical representations (explained concept)
+-- 5. Define data warehouse structure and parameters
+-- ================================================================================================
+
+
+-- ================================================================================================
+-- 1. 
+-- ================================================================================================
+
+-- Author: Dan Aremu (Castl3)
+-- Date Created: 09/10/2025
+-- Git Repo: https://www.github.com/castl3-inc/CompVIS_DHW
+-- Project Name: CompVIS_DHW (Computer Vehicle Inspection Services Data Warehouse)
+-- Target System: Government Operated Vehicle Inspection Service
+-- Description: 
+-- Problem Statement: 
+-- -- Known: 
+-- -- Anticipated: 
+-- -- Encountered: 
+-- Aim/Objective: 
+-- Tech Stacks: 
+-- Project Structure:
+-- -- Architecture: Medallion Model (integrated with the Kimball Approach)
+-- -- Components: 
+-- -- Database Tier: Bronze, Silver, Gold, Diamond
+-- -- Database Layer Design: 
+-- ================================================================================================
+
+-- Data Approach: 
+-- Data Layers: Edge, Cloud
+-- Data Schema: Bronze, Silver, Gold, Diamond
+-- -- Layers Descriptions: 
+-- Object Types: 
+
+-- ================================================================================================
+-- DDL
+-- -- DATABASE
+-- -- -- init_edge_database.sql
+-- -- -- init_cloud_database.sql
+-- -- TABLES
+-- -- -- init_edge_database.sql
+-- -- -- init_cloud_database.sql
+-- ================================================================================================
