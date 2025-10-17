@@ -47,3 +47,731 @@
 -- -- -- init_edge_database.sql
 -- -- -- init_cloud_database.sql
 -- ================================================================================================
+
+
+
+
+
+-- ================================================================================================
+CUSTOMERS
+-- ================================================================================================
+CREATE TABLE Customers (
+    cst_id INT AUTO_INCREMENT,
+    cst_key INT PRIMARY KEY,
+    cst_firstname VARCHAR(255),
+    cst_lastname VARCHAR(255),
+    cst_email VARCHAR(255) UNIQUE,
+    cst_mobile VARCHAR(15),
+    cst_dob DATE,
+    cst_gender VARCHAR(10),
+    cst_address VARCHAR(255),
+    cst_city VARCHAR(100),
+    cst_state VARCHAR(100),
+    cst_postcode VARCHAR(20),
+    cst_country VARCHAR(100),
+    cst_created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    cst_updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    cst_status VARCHAR(20),
+);
+
+-- ================================================================================================
+VEHICLES
+-- ================================================================================================
+CREATE TABLE Vehicles (
+    veh_id INT AUTO_INCREMENT,
+    veh_key INT PRIMARY KEY,
+    cst_key INT,
+    veh_license_plate VARCHAR(20) UNIQUE,
+    veh_make VARCHAR(100),
+    veh_model VARCHAR(100),
+    veh_year YEAR,
+    veh_vin VARCHAR(17) UNIQUE,
+    veh_type VARCHAR(50),
+    veh_color VARCHAR(50),
+    veh_engine_type VARCHAR(50),
+    veh_fuel_type VARCHAR(20),
+    veh_transmission VARCHAR(20),
+    veh_mileage INT,
+    veh_registration_date DATE,
+    veh_insurance_expiry DATE,
+    veh_last_service_date DATE,
+    veh_status VARCHAR(20),
+    veh_registration_number VARCHAR(50),
+    previous_owners TEXT,
+    veh_current_value DECIMAL(10, 2),
+    FOREIGN KEY (cst_key) REFERENCES Customers(cst_key)
+);
+
+-- ================================================================================================
+INSPECTIONS
+-- ================================================================================================
+CREATE TABLE Inspections (
+    insp_id INT AUTO_INCREMENT,
+    insp_key INT PRIMARY KEY,                       -- Unique identifier for each inspection
+    veh_key INT,                                    -- Foreign key reference to the Vehicles table
+    insp_category VARCHAR(255),                     -- Category of the inspection (e.g., Lighting, Brakes)
+    insp_details TEXT,                              -- Detailed description of the inspection
+    insp_status VARCHAR(20),                        -- Status of the inspection (Passed, Retry, Failed)
+    insp_date DATE,                                 -- Date when inspection was performed
+    insp_notes TEXT,                                -- Additional notes if any
+    FOREIGN KEY (veh_key) REFERENCES Vehicles(veh_key) -- Assuming a Vehicles table exists
+);
+
+-- ================================================================================================
+INSPECTION DETAILS
+-- ================================================================================================
+CREATE TABLE Computerized_Inspections (
+    comp_insp_id INT PRIMARY KEY AUTO_INCREMENT,  -- Unique identifier for the inspection record
+    insp_key INT,                                  -- Unique identifier for each inspection
+    engine_diagnostics_status VARCHAR(20),         -- Status of engine diagnostics (Passed/Failed)
+    engine_diagnostics_codes TEXT,                 -- Error codes from engine diagnostics (e.g., OBD codes)
+    transmission_diagnostics_status VARCHAR(20),   -- Status of transmission diagnostics (Passed/Failed)
+    transmission_fluid_status VARCHAR(20),         -- Transmission fluid status (Good/Low/Dirty)
+    abs_status VARCHAR(20),                        -- Status of Anti-lock Braking System (Passed/Failed)
+    abs_sensor_status VARCHAR(20),                 -- ABS Sensor status (Functional/Failed)
+    abs_hydraulic_status VARCHAR(20),              -- ABS Hydraulic system status (Functional/Failed)
+    vehicle_speed_status VARCHAR(20),              -- Vehicle speed sensor status (Functional/Failed)
+    acceleration_data VARCHAR(50),                 -- Acceleration data (e.g., 0-60mph time)
+    throttle_position_status VARCHAR(20),          -- Throttle position sensor status (Functional/Failed)
+    suspension_status VARCHAR(20),                 -- Suspension system status (Good/Needs Service)
+    steering_status VARCHAR(20),                   -- Steering angle sensor status (Functional/Failed)
+    airbag_system_status VARCHAR(20),              -- Airbag system status (Ready/Deployed/Failed)
+    seatbelt_status VARCHAR(20),                   -- Seatbelt status (Functional/Non-functional)
+    crash_sensor_status VARCHAR(20),               -- Crash sensor status (Functional/Failed)
+    emissions_status VARCHAR(20),                  -- Emissions control system status (Passed/Failed)
+    egr_system_status VARCHAR(20),                 -- Exhaust Gas Recirculation system status (Functional/Failed)
+    catalytic_converter_status VARCHAR(20),        -- Catalytic converter status (Functional/Failed)
+    oxygen_sensor_status VARCHAR(20),              -- Oxygen sensor status (Functional/Failed)
+    evap_system_status VARCHAR(20),                -- Evaporative Emissions System status (Functional/Failed)
+    dpf_status VARCHAR(20),                        -- Diesel Particulate Filter status (Functional/Needs Regeneration)
+    battery_health_status VARCHAR(20),             -- Battery health status (Good/Needs Replacement)
+    alternator_status VARCHAR(20),                 -- Alternator charging status (Functional/Failed)
+    voltage_regulation_status VARCHAR(20),         -- Voltage regulation status (Good/Failed)
+    ac_heating_system_status VARCHAR(20),          -- HVAC system status (Functional/Failed)
+    cabin_air_filter_status VARCHAR(20),           -- Cabin air filter status (Clean/Needs Replacement)
+    lighting_system_status VARCHAR(20),             -- Lighting system status (Functional/Failed)
+    headlight_status VARCHAR(20),                  -- Headlight status (Functional/Failed)
+    taillight_status VARCHAR(20),                  -- Taillight status (Functional/Failed)
+    fog_light_status VARCHAR(20),                  -- Fog light status (Functional/Failed)
+    wiper_status VARCHAR(20),                      -- Windshield wiper status (Functional/Failed)
+    tpms_status VARCHAR(20),                       -- Tire Pressure Monitoring System status (Functional/Failed)
+    tire_pressure VARCHAR(50),                     -- Tire pressure data (e.g., 32 psi front-left)
+    tire_temperature VARCHAR(50),                  -- Tire temperature data (e.g., 85°C)
+    tire_wear_status VARCHAR(20),                  -- Tire wear status (Good/Needs Replacement)
+    lane_departure_warning_status VARCHAR(20),     -- Lane departure warning system status (Functional/Failed)
+    blind_spot_detection_status VARCHAR(20),       -- Blind spot detection system status (Functional/Failed)
+    forward_collision_warning_status VARCHAR(20),  -- Forward collision warning system status (Functional/Failed)
+    adaptive_cruise_control_status VARCHAR(20),    -- Adaptive cruise control system status (Functional/Failed)
+    parking_assist_status VARCHAR(20),             -- Parking assist system status (Functional/Failed)
+    electronic_stability_control_status VARCHAR(20), -- ESC system status (Functional/Failed)
+    yaw_sensor_status VARCHAR(20),                 -- Yaw sensor status (Functional/Failed)
+    immobilizer_status VARCHAR(20),                -- Immobilizer system status (Functional/Failed)
+    gps_tracking_status VARCHAR(20),               -- GPS tracking system status (Functional/Failed)
+    vehicle_alarm_status VARCHAR(20),              -- Alarm system status (Functional/Failed)
+    FOREIGN KEY (insp_key) REFERENCES Inspections(insp_key)  -- Assuming Inspections table exists
+);
+
+
+-- ================================================================================================
+
+-- ================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--
+CUSTOMERS
+--
+1. Customer ID
+
+Attribute Name: customer_id
+
+Data Type: INT or UUID (Primary Key)
+
+Description: Unique identifier for each customer. It could be a number or a globally unique identifier (UUID).
+
+2. First Name
+
+Attribute Name: first_name
+
+Data Type: VARCHAR(255)
+
+Description: The customer's first name.
+
+3. Last Name
+
+Attribute Name: last_name
+
+Data Type: VARCHAR(255)
+
+Description: The customer's last name.
+
+4. Email Address
+
+Attribute Name: email
+
+Data Type: VARCHAR(255)
+
+Description: The customer's email address.
+
+Note: This field could be unique to ensure no duplicate email entries.
+
+5. Phone Number
+
+Attribute Name: phone_number
+
+Data Type: VARCHAR(15)
+
+Description: The customer's phone number.
+
+6. Date of Birth
+
+Attribute Name: dob
+
+Data Type: DATE
+
+Description: The customer's date of birth.
+
+7. Gender
+
+Attribute Name: gender
+
+Data Type: VARCHAR(10)
+
+Description: The customer's gender (optional).
+
+8. Address
+
+Attribute Name: address
+
+Data Type: VARCHAR(255)
+
+Description: The customer's physical address (street, city, state, ZIP).
+
+9. City
+
+Attribute Name: city
+
+Data Type: VARCHAR(100)
+
+Description: The city in which the customer resides.
+
+10. State
+
+Attribute Name: state
+
+Data Type: VARCHAR(100)
+
+Description: The state in which the customer resides.
+
+11. Postal Code (ZIP Code)
+
+Attribute Name: postal_code
+
+Data Type: VARCHAR(20)
+
+Description: The postal or ZIP code for the customer's address.
+
+12. Country
+
+Attribute Name: country
+
+Data Type: VARCHAR(100)
+
+Description: The country in which the customer resides.
+
+13. Account Creation Date
+
+Attribute Name: account_creation_date
+
+Data Type: TIMESTAMP or DATE
+
+Description: The date when the customer's account was created.
+
+14. Last Updated Date
+
+Attribute Name: last_updated
+
+Data Type: TIMESTAMP
+
+Description: The last time the customer's information was updated.
+
+15. Customer Type (Optional)
+
+Attribute Name: customer_type
+
+Data Type: VARCHAR(50)
+
+Description: Type of customer (e.g., regular, VIP, corporate, etc.)
+
+16. Status
+
+Attribute Name: status
+
+Data Type: VARCHAR(20)
+
+Description: Indicates if the customer is active, inactive, or suspended.
+
+17. Loyalty Points/Rewards (Optional)
+
+Attribute Name: loyalty_points
+
+Data Type: INT
+
+Description: Points or rewards a customer has earned, if applicable.
+
+18. Preferred Language (Optional)
+
+Attribute Name: preferred_language
+
+Data Type: VARCHAR(50)
+
+Description: The customer's preferred language for communication.
+
+19. Newsletter Subscription (Optional)
+
+Attribute Name: newsletter_subscription
+
+Data Type: BOOLEAN
+
+Description: Indicates if the customer is subscribed to newsletters.
+
+--
+VEHICLES
+--
+1. Vehicle ID
+
+Attribute Name: vehicle_id
+
+Data Type: INT or UUID (Primary Key)
+
+Description: A unique identifier for each vehicle.
+
+2. Customer ID
+
+Attribute Name: customer_id
+
+Data Type: INT
+
+Description: A foreign key reference to the Customers table (assuming the vehicle is owned by a customer).
+
+3. License Plate Number
+
+Attribute Name: license_plate
+
+Data Type: VARCHAR(20)
+
+Description: The vehicle's license plate number (unique).
+
+4. Make
+
+Attribute Name: make
+
+Data Type: VARCHAR(100)
+
+Description: The manufacturer or brand of the vehicle (e.g., Toyota, Ford).
+
+5. Model
+
+Attribute Name: model
+
+Data Type: VARCHAR(100)
+
+Description: The model of the vehicle (e.g., Camry, Mustang).
+
+6. Year
+
+Attribute Name: year
+
+Data Type: YEAR
+
+Description: The year the vehicle was manufactured.
+
+7. VIN (Vehicle Identification Number)
+
+Attribute Name: vin
+
+Data Type: VARCHAR(17)
+
+Description: The unique 17-character VIN that identifies the vehicle.
+
+8. Vehicle Type
+
+Attribute Name: vehicle_type
+
+Data Type: VARCHAR(50)
+
+Description: The type of vehicle (e.g., sedan, truck, SUV).
+
+9. Color
+
+Attribute Name: color
+
+Data Type: VARCHAR(50)
+
+Description: The color of the vehicle.
+
+10. Engine Type
+
+Attribute Name: engine_type
+
+Data Type: VARCHAR(50)
+
+Description: Type of engine (e.g., V6, electric, hybrid).
+
+11. Fuel Type
+
+Attribute Name: fuel_type
+
+Data Type: VARCHAR(20)
+
+Description: The type of fuel the vehicle uses (e.g., gasoline, diesel, electric).
+
+12. Transmission
+
+Attribute Name: transmission
+
+Data Type: VARCHAR(20)
+
+Description: The type of transmission (e.g., automatic, manual).
+
+13. Mileage
+
+Attribute Name: mileage
+
+Data Type: INT
+
+Description: The current mileage of the vehicle.
+
+14. Registration Date
+
+Attribute Name: registration_date
+
+Data Type: DATE
+
+Description: The date when the vehicle was first registered.
+
+15. Insurance Expiry Date
+
+Attribute Name: insurance_expiry
+
+Data Type: DATE
+
+Description: The expiration date of the vehicle's insurance policy.
+
+16. Last Service Date
+
+Attribute Name: last_service_date
+
+Data Type: DATE
+
+Description: The last time the vehicle was serviced.
+
+17. Status
+
+Attribute Name: status
+
+Data Type: VARCHAR(20)
+
+Description: The status of the vehicle (e.g., active, sold, under repair).
+
+18. Registration Number
+
+Attribute Name: registration_number
+
+Data Type: VARCHAR(50)
+
+Description: The vehicle’s registration number issued by the authorities.
+
+19. Previous Owners (Optional)
+
+Attribute Name: previous_owners
+
+Data Type: TEXT
+
+Description: A list or a reference to the previous owners of the vehicle, if applicable.
+
+20. Current Value (Optional)
+
+Attribute Name: current_value
+
+Data Type: DECIMAL(10, 2)
+
+Description: The estimated market value of the vehicle.
+
+
+--
+
+--
+| **Inspection Category**                   | **Details of Inspection**                                                                                                                                                                                                                                                                |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Vehicle Identification**                | - VIN and registration plate verification (match the records)                                                                                                                                                                                                                            |
+| **Lighting and Signaling Systems**        | - Headlights, taillights, brake lights, reverse lights, indicators, hazard warning lights, number plate lights, reflectors                                                                                                                                                               |
+| **Steering and Suspension**               | - Steering mechanism (play or wear) <br> - Suspension (shock absorbers, struts, springs) <br> - Steering column (alignment, connections)                                                                                                                                                 |
+| **Brakes**                                | - Brake pads, discs, fluid levels, lines <br> - Handbrake efficiency <br> - ABS system (if applicable)                                                                                                                                                                                   |
+| **Tires and Wheels**                      | - Tire tread depth (minimum legal tread) <br> - Tire condition (no bulges, cuts, punctures) <br> - Wheel alignment <br> - Tire pressure <br> - Spare tire condition                                                                                                                      |
+| **Exhaust System and Emissions**          | - Exhaust pipes, catalytic converter condition <br> - Exhaust emissions <br> - Noise levels, leaks <br> - DPF (if applicable)                                                                                                                                                            |
+| **Fuel System**                           | - Fuel tank, lines, cap (secure and no leaks) <br> - Fuel pump operation (if applicable)                                                                                                                                                                                                 |
+| **Windshield Wipers and Washers**         | - Wiper blades (condition) <br> - Washer fluid reservoir (full, functional) <br> - Windscreen (no cracks/chips in driver's view)                                                                                                                                                         |
+| **Horn and Audible Warning Devices**      | - Functioning horn (audible and appropriate)                                                                                                                                                                                                                                             |
+| **Mirrors and Visibility**                | - Side mirrors, rearview mirror (secure, no cracks) <br> - Windscreen and windows (clear, no cracks/chips in driver's line of sight)                                                                                                                                                     |
+| **Bodywork and Structure**                | - Structural integrity (no excessive rust or damage) <br> - Doors, boot, bonnet function <br> - Seatbelt condition (no frays, functional)                                                                                                                                                |
+| **Battery**                               | - Battery condition (no leaks, corrosion) <br> - Secure mounts                                                                                                                                                                                                                           |
+| **Electrical System**                     | - Charging system (alternator) <br> - Wiring, fuses (no exposed or worn wires) <br> - Battery terminals (secure, not corroded)                                                                                                                                                           |
+| **Airbag System**                         | - Airbag system functionality (no fault lights)                                                                                                                                                                                                                                          |
+| **Clutch and Gearbox**                    | - Clutch operation (smooth, no slipping) <br> - Gearbox (smooth shifting, no grinding) <br> - Transmission fluid levels (for automatics)                                                                                                                                                 |
+| **Chassis and Frame**                     | - Chassis/frame condition (no rust, damage)                                                                                                                                                                                                                                              |
+| **Windows and Windshield**                | - Windows free from cracks/chips (in driver's view) <br> - Windshield (no cracks in driver's line of sight) <br> - Tinted windows (within legal limits)                                                                                                                                  |
+| **Fuel Cap**                              | - Fuel cap condition (tight, no cracks)                                                                                                                                                                                                                                                  |
+| **Vehicle Warning Lights**                | - Check for illuminated warning lights (engine, oil, etc.)                                                                                                                                                                                                                               |
+| **MOT History and Documentation**         | - Verify MOT history <br> - Verify outstanding recalls (if applicable)                                                                                                                                                                                                                   |
+| **Towbar and Trailer Couplings**          | - Towbar/trailer coupling secure <br> - Electrical connections intact                                                                                                                                                                                                                    |
+| **Road Test** (Optional)                  | - Handling, suspension, braking, steering (under load)                                                                                                                                                                                                                                   |
+| **Additional for Specific Vehicle Types** | - **Electric Vehicles**: Check electric drive system, battery, charging system <br> - **Hybrid Vehicles**: Both electric and fuel system checks <br> - **Diesel Vehicles**: DPF check, emissions check <br> - **Motorcycles**: Check headlights, mirrors, tires, exhaust, safety systems |
+
+-- **
+INSERT INTO Vehicle_MOT_Inspections (vehicle_id, inspection_category, inspection_details, inspection_status, inspection_date, notes)
+VALUES 
+(1, 'Lighting and Signaling Systems', 'Headlights, taillights, brake lights, and indicators checked for functionality.', 'Passed', '2025-10-15', 'All lights functional.'),
+(1, 'Brakes', 'Brakes, pads, and fluid levels checked for wear and performance.', 'Failed', '2025-10-15', 'Brake pads worn, needs replacement.'),
+(2, 'Exhaust System and Emissions', 'Exhaust system checked for leaks and emissions standards compliance.', 'Passed', '2025-10-14', 'No issues found with the exhaust system.');
+-- **
+
+--
+INSPECTIONS
+--
+When it comes to computerized inspections of vehicles, these inspections are typically automated through onboard diagnostic systems (OBD), sensors, or other computerized equipment that checks the vehicle's major systems and components. These inspections ensure the vehicle meets safety, emissions, and performance standards. Below is a comprehensive list of all possible computerized vehicle inspections, categorized by the systems or components being monitored or tested.
+
+1. Engine Control and Diagnostics
+
+OBD (On-Board Diagnostics):
+
+Engine performance: Monitors engine efficiency, combustion quality, and sensor data (e.g., air-fuel ratio).
+
+Emissions data: Checks for correct operation of the exhaust system and sensors like O2 sensors, NOx sensors, and EGR valves.
+
+Fault codes: Detects error codes related to engine malfunctions, misfires, sensor failures, etc.
+
+Fuel injection system: Monitors injector performance and fuel delivery efficiency.
+
+Air intake system: Monitors intake air temperature, mass air flow sensor (MAF), and throttle response.
+
+Exhaust gas recirculation (EGR): Monitors EGR valve operation for emissions control.
+
+2. Transmission Control
+
+Transmission diagnostics:
+
+Monitors the operation of the automatic or manual transmission, checking for shifts, clutches, and gear synchronization.
+
+Transmission fluid: Monitors fluid level and temperature to ensure proper operation.
+
+Torque converter: Measures the torque applied from the engine to the transmission.
+
+3. ABS (Anti-lock Braking System)
+
+ABS Sensors: Monitors wheel speed sensors to ensure the anti-lock braking system is functioning correctly.
+
+ABS Hydraulic System: Checks for proper hydraulic pressure and operation of ABS valves and pumps.
+
+Brake Pedal Pressure: Measures brake pedal input and compares it with actual braking force.
+
+Traction Control System: Monitors wheel slip and provides feedback to the ABS system to avoid traction loss.
+
+4. Vehicle Speed and Performance
+
+Speedometer Calibration: Checks if the vehicle’s speedometer is reading correctly by comparing actual wheel speed to the dashboard display.
+
+Acceleration Data: Measures acceleration and throttle position to evaluate engine responsiveness.
+
+Fuel Efficiency: Monitors fuel consumption and compares it to manufacturer specifications or optimal performance.
+
+Throttle Position Sensor: Checks the position of the throttle to ensure accurate engine control.
+
+5. Suspension and Steering System
+
+Steering Angle Sensor: Monitors the position and angle of the steering wheel for correct alignment and response.
+
+Suspension Height Sensors: Measures the suspension’s ride height, especially for vehicles with air suspension.
+
+Electronic Power Steering (EPS): Monitors the performance of electronic steering systems, including motor torque and sensor readings.
+
+6. Airbag and Safety Systems
+
+Airbag System: Monitors the deployment sensors, crash sensors, and airbag modules to ensure the airbag system is ready for activation.
+
+Seatbelt Sensors: Monitors the activation of seatbelt buckles, pre-tensioners, and latch systems.
+
+Collision Detection System: Utilizes radar, ultrasonic sensors, or cameras to monitor for potential collisions and ensures the system is active.
+
+Crash Impact Sensors: Detects crash severity and deploys airbags or activates safety measures in an accident.
+
+7. Emissions Control System
+
+EGR System (Exhaust Gas Recirculation): Monitors EGR valve operation for reducing NOx emissions.
+
+Catalytic Converter Performance: Monitors the operation of the catalytic converter and the efficiency of the emissions reduction process.
+
+Oxygen Sensors: Monitors the air-fuel ratio in the exhaust to adjust engine performance and minimize emissions.
+
+EVAP System (Evaporative Emissions Control): Monitors the fuel tank, vapor lines, and canister to ensure fuel vapors aren’t released into the atmosphere.
+
+DPF (Diesel Particulate Filter): For diesel vehicles, monitors the DPF filter for proper operation and regeneration cycles.
+
+8. Battery and Electrical System
+
+Battery Health Monitoring: Monitors battery voltage, charge cycles, and overall health.
+
+Alternator and Charging System: Tests the alternator's ability to charge the battery and the overall electrical system’s voltage.
+
+Voltage Regulation: Ensures that the vehicle’s electrical system stays within proper voltage ranges to prevent damage.
+
+Fuses and Relays: Monitors the status of fuses and relays in the vehicle’s electrical system to detect any failures or blown fuses.
+
+9. Climate Control System
+
+Air Conditioning and Heating: Monitors the performance of the air conditioning system (compressor, refrigerant levels, blower motor).
+
+Temperature Sensors: Monitors internal and external temperatures to ensure the HVAC system operates within specified parameters.
+
+Cabin Air Filters: Monitors the cleanliness and performance of cabin air filters, which impact air quality.
+
+10. Lighting and Visibility Systems
+
+Headlight and Taillight Check: Monitors bulb functionality and alignment of headlights and taillights.
+
+Automatic Headlights: Monitors the automatic on/off system that adjusts based on ambient light conditions.
+
+Windshield Wipers and Washers: Checks for proper operation of wiper motors, washer fluid levels, and wiper blade condition.
+
+Adaptive Headlights: Monitors the positioning of adaptive headlights that adjust to vehicle speed and steering angle.
+
+Fog Lights: Monitors the performance and activation of fog lights.
+
+11. Tire Pressure Monitoring System (TPMS)
+
+Tire Pressure Sensors: Monitors the tire pressure in real-time to ensure tires are at optimal inflation.
+
+Tire Temperature: Monitors the temperature of tires to prevent overheating or damage.
+
+Tire Wear Sensors: Monitors tire tread depth and wear patterns, especially important for commercial vehicles.
+
+12. Driver Assistance and Safety Systems
+
+Lane Departure Warning System: Monitors the vehicle's lane position using cameras and sensors to alert the driver if they unintentionally drift out of the lane.
+
+Blind Spot Detection: Uses sensors or cameras to monitor the vehicle's blind spots and provides warnings if other vehicles are in the blind spot.
+
+Forward Collision Warning: Monitors the road ahead to detect potential collisions and alerts the driver to take action.
+
+Adaptive Cruise Control: Monitors the distance from other vehicles and adjusts the cruise control speed accordingly.
+
+Park Assist and Parking Sensors: Monitors proximity to objects when parking and assists with parking maneuvers.
+
+13. Electronic Stability Control (ESC)
+
+ESC Monitoring: Monitors the vehicle’s stability and traction, especially during slippery conditions or aggressive driving.
+
+Yaw Sensor: Detects vehicle rotation to adjust braking or throttle to prevent skidding or loss of control.
+
+14. Vehicle Security and Anti-Theft Systems
+
+Immobilizer System: Monitors the vehicle's immobilizer system to prevent unauthorized vehicle operation.
+
+Alarm System: Monitors the vehicle’s alarm system for unauthorized entry or movement.
+
+GPS Tracking System: Monitors the vehicle's location for anti-theft and tracking purposes.
+
+15. Fuel Efficiency Monitoring
+
+Fuel Consumption Rate: Monitors the rate of fuel consumption based on engine performance and driving conditions.
+
+Eco-Driving Assistance: Provides feedback to the driver on fuel-efficient driving habits based on real-time data.
+
+-- 
+COMPUTERIZED INSPECTIONS
+--
+inspection_id: A unique identifier for each inspection record.
+
+vehicle_id: A foreign key referencing the Vehicles table (assuming it exists) to associate the inspection with a specific vehicle.
+
+inspection_date: The date the inspection was performed.
+
+Vehicle Systems and Components:
+
+engine_diagnostics_status: The overall result of the engine diagnostics (e.g., "Passed" or "Failed").
+
+engine_diagnostics_codes: Stores any error codes from the OBD system, such as P0420 for a catalytic converter issue.
+
+transmission_diagnostics_status: The status of the transmission system (e.g., "Passed" or "Failed").
+
+transmission_fluid_status: The condition of the transmission fluid (e.g., "Good", "Low", or "Dirty").
+
+abs_status: Indicates whether the Anti-lock Braking System is functional.
+
+abs_sensor_status, abs_hydraulic_status: These track the status of the ABS sensors and hydraulic system.
+
+vehicle_speed_status, acceleration_data, throttle_position_status: These measure vehicle speed sensors, acceleration performance, and throttle position.
+
+suspension_status, steering_status: The status of the suspension system and steering system.
+
+airbag_system_status, seatbelt_status, crash_sensor_status: These monitor the status of airbags, seatbelts, and crash sensors.
+
+emissions_status, egr_system_status, catalytic_converter_status, oxygen_sensor_status: These deal with emissions and related components like the EGR system and oxygen sensors.
+
+evap_system_status, dpf_status: Monitor the functionality of the EVAP system (fuel vapor recovery) and the Diesel Particulate Filter (for diesel vehicles).
+
+battery_health_status, alternator_status, voltage_regulation_status: Monitor the battery and charging system.
+
+ac_heating_system_status, cabin_air_filter_status: Monitor the HVAC (air conditioning and heating) system and cabin air filters.
+
+lighting_system_status, headlight_status, taillight_status, fog_light_status: Monitor the vehicle’s lighting system and individual lights.
+
+wiper_status: Monitors the windshield wipers.
+
+tpms_status, tire_pressure, tire_temperature, tire_wear_status: Monitor the tire pressure and tire condition.
+
+lane_departure_warning_status, blind_spot_detection_status, forward_collision_warning_status, adaptive_cruise_control_status: Monitor driver assistance systems.
+
+parking_assist_status, electronic_stability_control_status, yaw_sensor_status: Monitor systems related to parking, stability control, and sensor data.
+
+immobilizer_status, gps_tracking_status, vehicle_alarm_status: Monitor security systems like immobilizers and alarms.
+
+-- **
+INSERT INTO Vehicle_Computerized_Inspections (
+    vehicle_id, inspection_date, engine_diagnostics_status, engine_diagnostics_codes, 
+    transmission_diagnostics_status, transmission_fluid_status, abs_status, 
+    abs_sensor_status, abs_hydraulic_status, vehicle_speed_status, 
+    acceleration_data, throttle_position_status, suspension_status, 
+    steering_status, airbag_system_status, seatbelt_status, crash_sensor_status, 
+    emissions_status, egr_system_status, catalytic_converter_status, oxygen_sensor_status, 
+    evap_system_status, dpf_status, battery_health_status, alternator_status, 
+    voltage_regulation_status, ac_heating_system_status, cabin_air_filter_status, 
+    lighting_system_status, headlight_status, taillight_status, fog_light_status, 
+    wiper_status, tpms_status, tire_pressure, tire_temperature, tire_wear_status, 
+    lane_departure_warning_status, blind_spot_detection_status, forward_collision_warning_status, 
+    adaptive_cruise_control_status, parking_assist_status, electronic_stability_control_status, 
+    yaw_sensor_status, immobilizer_status, gps_tracking_status, vehicle_alarm_status, inspection_notes
+) VALUES 
+(1, '2025-10-15', 'Passed', 'P0420', 'Passed', 'Good', 'Passed', 
+ 'Functional', 'Functional', 'Functional', '6.2 sec', 'Functional', 'Good', 
+ 'Functional', 'Ready', 'Functional', 'Functional', 'Passed', 
+ 'Passed', 'Functional', 'Functional', 'Functional', 'Needs Regeneration', 
+ 'Good', 'Functional', 'Good',
+
+-- **
